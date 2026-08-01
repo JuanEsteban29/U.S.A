@@ -234,7 +234,7 @@ export default function CatalogoGrid({
             <div className="flex flex-wrap items-center justify-between w-full lg:w-auto gap-4">
               
               {/* Selector de Categoría Dropdown */}
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 w-full sm:w-auto">
                 <Filter size={16} className="text-blue-600 shrink-0" />
                 <select
                   value={categoriaSeleccionada ?? ""}
@@ -243,7 +243,7 @@ export default function CatalogoGrid({
                       e.target.value === "" ? null : Number(e.target.value)
                     )
                   }
-                  className="bg-slate-50 border border-slate-200 text-slate-800 text-sm font-bold rounded-2xl px-4 py-3 outline-none focus:border-blue-600 cursor-pointer"
+                  className="w-full sm:w-auto bg-slate-50 border border-slate-200 text-slate-800 text-sm font-bold rounded-2xl px-4 py-3 outline-none focus:border-blue-600 cursor-pointer min-h-[44px]"
                 >
                   <option value="">Todas las categorías</option>
                   {categorias.map((cat) => (
@@ -255,12 +255,12 @@ export default function CatalogoGrid({
               </div>
 
               {/* Selector de Ordenamiento */}
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 w-full sm:w-auto">
                 <ArrowUpDown size={16} className="text-blue-600 shrink-0" />
                 <select
                   value={orden}
                   onChange={(e) => setOrden(e.target.value)}
-                  className="bg-slate-50 border border-slate-200 text-slate-800 text-sm font-bold rounded-2xl px-4 py-3 outline-none focus:border-blue-600 cursor-pointer"
+                  className="w-full sm:w-auto bg-slate-50 border border-slate-200 text-slate-800 text-sm font-bold rounded-2xl px-4 py-3 outline-none focus:border-blue-600 cursor-pointer min-h-[44px]"
                 >
                   <option value="recientes">Más recientes</option>
                   <option value="precio_asc">Precio menor</option>
@@ -270,7 +270,7 @@ export default function CatalogoGrid({
               </div>
 
               {/* Contador de Productos */}
-              <div className="text-sm font-extrabold text-blue-900 bg-blue-50 px-4 py-3 rounded-2xl border border-blue-100 shrink-0">
+              <div className="w-full sm:w-auto text-center sm:text-left text-xs sm:text-sm font-extrabold text-blue-900 bg-blue-50 px-4 py-3 rounded-2xl border border-blue-100 shrink-0 min-h-[44px] flex items-center justify-center">
                 Mostrando {productosPaginados.length} de {productosFiltrados.length} productos
               </div>
 
